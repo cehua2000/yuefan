@@ -1,0 +1,35 @@
+<view class="container">
+  <!-- 地图区域 -->
+  <map 
+    id="map"
+    longitude="{{longitude}}" 
+    latitude="{{latitude}}" 
+    scale="16"
+    markers="{{markers}}"
+    style="width: 100%; height: 300px;">
+  </map>
+
+  <!-- 餐厅列表 -->
+  <view class="restaurant-list">
+    <block wx:for="{{restaurants}}" wx:key="id">
+      <view 
+        class="restaurant-item {{selectedRestaurant && selectedRestaurant.id === item.id ? 'selected' : ''}}"
+        bindtap="selectRestaurant"
+        data-id="{{item.id}}">
+        <view class="restaurant-name">{{item.name}}</view>
+        <view class="restaurant-info">
+          <text class="rating">评分: {{item.rating}}</text>
+          <text class="distance">{{item.distance}}</text>
+          <text class="price">人均: ¥{{item.averagePrice}}</text>
+        </view>
+        <view class="restaurant-address">{{item.address}}</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons" wx:if="{{selectedRestaurant}}">
+    <button type="primary" bindtap="navigateToRestaurant" class="btn btn-secondary">导航到店</button>
+    <button type="primary" bindtap="confirmSelection" class="btn btn-primary">邀请好友</button>
+  </view>
+</view>

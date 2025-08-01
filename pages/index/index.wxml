@@ -1,0 +1,9 @@
+<view class="container">
+  <!-- 功能入口 -->
+  <view class="function-section">
+    <view class="function-card" bindtap="navigateToMap">
+      <image src="/images/map-icon.png" class="function-icon"></image>
+      <text class="function-text">找餐厅</text>
+    </view>
+  </view>
+</view>

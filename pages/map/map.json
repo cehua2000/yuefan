@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "选择餐厅",
+  "usingComponents": {},
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于展示附近餐厅"
+    }
+  }
+}

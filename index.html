@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>约饭VS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 首页 -->
+        <div id="homePage" class="page active">
+            <div class="container">
+                <h1 class="title">约饭VS</h1>
+                <div class="function-section">
+                    <div class="food-grid">
+                        <div class="food-card" data-food="川菜">
+                            <div class="food-icon">🌶️</div>
+                            <div class="food-name">川菜</div>
+                        </div>
+                        <div class="food-card" data-food="粤菜">
+                            <div class="food-icon">🦐</div>
+                            <div class="food-name">粤菜</div>
+                        </div>
+                        <div class="food-card" data-food="日料">
+                            <div class="food-icon">🍣</div>
+                            <div class="food-name">日料</div>
+                        </div>
+                        <div class="food-card" data-food="火锅">
+                            <div class="food-icon">🍲</div>
+                            <div class="food-name">火锅</div>
+                        </div>
+                        <div class="food-card" data-food="烧烤">
+                            <div class="food-icon">🍖</div>
+                            <div class="food-name">烧烤</div>
+                        </div>
+                        <div class="food-card" data-food="西餐">
+                            <div class="food-icon">🍝</div>
+                            <div class="food-name">西餐</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 地图页面 -->
+        <div id="mapPage" class="page">
+            <div class="container">
+                <div class="header">
+                    <button class="back-btn" onclick="showPage('homePage')">&larr; 返回</button>
+                    <h2 id="mapTitle">附近餐厅</h2>
+                </div>
+                <div class="map-container">
+                    <div id="map" class="map-placeholder">
+                        <p>📍 地图区域</p>
+                        <p>（模拟地图显示）</p>
+                    </div>
+                </div>
+                <div class="restaurant-list" id="restaurantList">
+                    <!-- 餐厅列表将通过JavaScript动态生成 -->
+                </div>
+                <div class="action-buttons" id="actionButtons" style="display: none;">
+                    <button class="btn btn-secondary" onclick="navigateToRestaurant()">导航到店</button>
+                    <button class="btn btn-primary" onclick="showPage('sharePage')">邀请好友</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分享页面 -->
+        <div id="sharePage" class="page">
+            <div class="container">
+                <div class="header">
+                    <button class="back-btn" onclick="showPage('mapPage')">&larr; 返回</button>
+                    <h2>邀请好友</h2>
+                </div>
+                <div class="share-content">
+                    <div class="selected-info">
+                        <h3>选择的餐厅</h3>
+                        <div id="selectedRestaurantInfo" class="restaurant-info-card">
+                            <!-- 选中的餐厅信息 -->
+                        </div>
+                    </div>
+                    <div class="share-message">
+                        <h3>分享信息</h3>
+                        <textarea id="shareMessageInput" placeholder="我发现了一家不错的餐厅，一起来吃吧！" rows="4"></textarea>
+                    </div>
+                    <div class="share-actions">
+                        <button class="btn btn-primary" onclick="shareToFriend()">分享给好友</button>
+                        <button class="btn btn-secondary" onclick="togglePayment()">我来买单</button>
+                    </div>
+                    <div id="paymentSection" class="payment-section" style="display: none;">
+                        <h3>支付选项</h3>
+                        <button class="btn btn-success" onclick="makePayment()">确认支付</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

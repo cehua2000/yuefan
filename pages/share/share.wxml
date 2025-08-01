@@ -1,0 +1,44 @@
+<view class="container">
+  <!-- 餐厅信息 -->
+  <view class="restaurant-info">
+    <image src="{{selectedFood.image}}" mode="aspectFill" class="food-image"></image>
+    <view class="info-text">
+      <view class="food-name">{{selectedFood.name}}</view>
+      <view class="restaurant-name">{{selectedRestaurant.name}}</view>
+      <view class="restaurant-address">{{selectedRestaurant.address}}</view>
+      <view class="restaurant-distance">{{selectedRestaurant.distance}} · 评分: {{selectedRestaurant.rating}}</view>
+    </view>
+  </view>
+
+  <!-- 分享信息输入 -->
+  <view class="share-input">
+    <textarea 
+      placeholder="输入分享信息..." 
+      value="{{shareMessage}}" 
+      bindinput="inputShareMessage"
+      maxlength="100"
+      auto-height
+    ></textarea>
+  </view>
+
+  <!-- 分享按钮 -->
+  <button type="primary" bindtap="shareToFriend" class="share-button">邀请好友</button>
+
+  <!-- 支付选项 -->
+  <view class="payment-section">
+    <view class="payment-toggle" bindtap="togglePayment">
+      <text>我要请客</text>
+      <image 
+        src="{{showPayment ? '/images/arrow-up.png' : '/images/arrow-down.png'}}" 
+        class="toggle-icon"
+      ></image>
+    </view>
+
+    <view class="payment-options" wx:if="{{showPayment}}">
+      <view class="price-display">
+        <text>预估消费: ¥{{selectedRestaurant.averagePrice * 2}}</text>
+      </view>
+      <button type="primary" bindtap="makePayment" class="payment-button">立即支付</button>
+    </view>
+  </view>
+</view>
